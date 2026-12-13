@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-smart-router-web",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-10",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "CF_ACCESS_AUD": "",
+    "CF_ACCESS_TEAM_DOMAIN": ""
+  },
+  "services": [
+    {
+      "binding": "API",
+      "service": "ai-smart-router-api",
+      "entrypoint": "DashboardApi"
+    }
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/", "/api/*"]
+  }
+}

@@ -1,0 +1,24 @@
+# deps / build
+node_modules/
+.next/
+.wrangler/
+dist/
+.turbo/
+out/
+build/
+coverage/
+
+# env / secrets
+.env*
+!.env.example
+.dev.vars
+
+# misc
+.DS_Store
+*.log
+.claude/
+.serena/
+
+# local test output
+test-results/
+.gstack/

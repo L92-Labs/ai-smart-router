@@ -1,0 +1,17 @@
+# Stage 1 local dev secrets template. Copy to .dev.vars (gitignored)
+# and fill with non-production values. Never commit real credentials.
+
+# OpenRouter token used by the Worker through AI Gateway (BYOK).
+OPENROUTER_API_KEY=
+
+# Mistral platform lane (ADR-0039) via the AI Gateway mistral mount.
+MISTRAL_API_KEY=
+
+# Optional: token for an authenticated AI Gateway instance.
+CF_AIG_TOKEN=
+
+# High-entropy HMAC key for deterministic cache/affinity/shadow identities.
+ROUTER_DERIVATION_KEY=
+
+# Optional high-entropy key for opted-in AES-GCM shadow content capture.
+SHADOW_CONTENT_KEY=

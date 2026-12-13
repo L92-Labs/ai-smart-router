@@ -1,0 +1,28 @@
+{
+  "name": "ai-smart-router",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.16.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @ai-smart-router/web dev",
+    "dev:api": "pnpm --filter @ai-smart-router/api dev",
+    "dev": "concurrently -n web,api -c blue,green \"pnpm dev:web\" \"pnpm dev:api\"",
+    "build": "pnpm --filter @ai-smart-router/web build && pnpm --filter @ai-smart-router/api build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "bench": "pnpm --filter @ai-smart-router/api bench",
+    "test": "pnpm --filter @ai-smart-router/api test",
+    "test:coverage": "pnpm --filter @ai-smart-router/api test:coverage",
+    "test:e2e": "playwright test apps/web/e2e --workers=1",
+    "scan:secrets": "bash .github/scripts/secret-scan.sh",
+    "test:scripts": "bash .github/scripts/self-tests.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@playwright/test": "^1.62.1",
+    "concurrently": "10.0.3",
+    "eslint": "9.39.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.65.0"
+  }
+}

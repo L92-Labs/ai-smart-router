@@ -1,0 +1,40 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: pnpm install --frozen-lockfile
+      - name: worker binding types up to date (wrangler types --check, no secrets involved)
+        run: pnpm --filter @ai-smart-router/api types:check
+      - name: typecheck
+        run: pnpm -r typecheck
+      - name: lint
+        run: pnpm -r lint
+      - name: test
+        run: pnpm --filter @ai-smart-router/api test
+      - name: workers-runtime tests (workerd via @cloudflare/vitest-plugin, mocked gateway)
+        run: pnpm --filter @ai-smart-router/api test:workers
+      - name: router-overhead benchmark (fake provider, p95 <= 75ms)
+        run: pnpm bench
+      - name: build and test dashboard
+        run: pnpm --filter @ai-smart-router/web build && pnpm --filter @ai-smart-router/web test
+      - name: install browser for isolated UI contract tests
+        run: pnpm exec playwright install --with-deps chromium
+      - name: desktop and mobile pool contract (mocked auth, no live credentials)
+        run: pnpm exec playwright test apps/web/e2e/model-pools.spec.ts --workers=1
+      - name: secret-pattern scan
+        run: bash .github/scripts/secret-scan.sh
+      - name: Cloudflare-only dependency allowlist
+        run: bash .github/scripts/cloudflare-only.sh
+      - name: guard-script self-tests
+        run: bash .github/scripts/self-tests.sh

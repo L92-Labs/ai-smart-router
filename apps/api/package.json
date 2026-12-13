@@ -1,0 +1,39 @@
+{
+  "name": "@ai-smart-router/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev --env dev --local",
+    "build": "wrangler deploy --dry-run --env dev",
+    "types": "wrangler types --env=dev --include-runtime=false --strict-vars=false worker-configuration.d.ts",
+    "types:check": "wrangler types --check --env=dev --include-runtime=false --strict-vars=false worker-configuration.d.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage && vitest run --config vitest.worker.config.mts --coverage && node scripts/merge-coverage.mjs",
+    "test:workers": "vitest run --config vitest.worker.config.mts",
+    "test:watch": "vitest",
+    "bench": "vitest run --config vitest.bench.config.mts"
+  },
+  "dependencies": {
+    "@ai-smart-router/shared": "workspace:*",
+    "hono": "4.13.5"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.1.1",
+    "@cloudflare/workers-types": "5.20260908.1",
+    "@eslint/js": "9.39.1",
+    "@msw/cloudflare": "0.0.1",
+    "@types/node": "22.20.1",
+    "@vitest/coverage-istanbul": "4.1.11",
+    "eslint": "9.39.1",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-reports": "^3.2.0",
+    "msw": "2.14.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.65.0",
+    "vitest": "4.1.11",
+    "wrangler": "4.130.0"
+  }
+}

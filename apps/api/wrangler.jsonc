@@ -1,0 +1,90 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-smart-router-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-09",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "env": {
+    "dev": {
+      "name": "ai-smart-router-api-local",
+      "ai": {
+        "binding": "AI"
+      },
+      "vars": {
+        "CORS_ORIGINS": "http://localhost:3000,http://127.0.0.1:3000",
+        "CF_GATEWAY_ID": "local-gateway",
+        "ROUTER_KILL_SWITCH": "off",
+        "ROUTER_LIVE_LEARNING": "off",
+        "ROUTER_JEV_MODE": "off",
+        "ROUTER_JEV_PROJECTS": "",
+        "ROUTER_DIRECT_LANES": "auto",
+        "ROUTER_DECISION_MODEL": "off",
+        "ROUTER_DECISION_PROJECTS": "",
+        "ROUTER_UPSTREAM_TOTAL_TIMEOUT_MS": "120000",
+        "ROUTER_UPSTREAM_FIRST_BYTE_TIMEOUT_MS": "20000",
+        "ROUTER_UPSTREAM_IDLE_TIMEOUT_MS": "30000",
+        "ROUTER_MAX_BODY_BYTES": "2097152"
+      },
+      "kv_namespaces": [
+        {
+          "binding": "CACHE",
+          "id": "00000000000000000000000000000000"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "DATA",
+          "bucket_name": "ai-smart-router-local-data"
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "ai-smart-router-local",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "../../migrations"
+        }
+      ],
+      "analytics_engine_datasets": [
+        {
+          "binding": "ANALYTICS",
+          "dataset": "ai_smart_router_local_requests"
+        }
+      ],
+      "queues": {
+        "producers": [
+          {
+            "binding": "SHADOW_QUEUE",
+            "queue": "ai-smart-router-local-shadow"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "ai-smart-router-local-shadow",
+            "max_batch_size": 5,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "dead_letter_queue": "ai-smart-router-local-shadow-dlq"
+          }
+        ]
+      },
+      "workflows": [
+        {
+          "name": "ai-smart-router-local-adaptive",
+          "binding": "ADAPTIVE_WORKFLOW",
+          "class_name": "AdaptivePolicyWorkflow"
+        }
+      ],
+      "triggers": {
+        "crons": [
+          "17 3 * * *"
+        ]
+      }
+    }
+  }
+}
