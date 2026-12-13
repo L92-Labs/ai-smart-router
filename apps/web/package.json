@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20260908.1",
-    "@types/node": "22.9.0",
+    "@types/node": "24.19.5",
     "@types/react": "19.0.0",
     "@types/react-dom": "19.0.0",
     "eslint": "9.39.1",
