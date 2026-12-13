@@ -1,0 +1,13 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    permissions:
+      contents: write
+    uses: L92-Labs/.github/.github/workflows/release.yml@0eee2dcae2170ab30405ca961f18806b4ba7fc4c
