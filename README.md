@@ -1,11 +1,16 @@
 # AI Smart Router
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/L92-Labs/ai-smart-router/actions/workflows/check.yml/badge.svg)](https://github.com/L92-Labs/ai-smart-router/actions/workflows/check.yml)
+
 AI Smart Router is a Cloudflare Workers inference gateway with an OpenAI-compatible API. It routes requests across model providers using project policy, model capabilities, latency, cost, and outcome evidence.
 
 - Choose an explicit model or use `auto`, `auto:intelligence`, `auto:balance`, or `auto:cost`.
 - Scope model pools, routing profiles, API keys, and usage limits to a project.
 - Test routing changes through shadow evaluation and controlled experiments before promoting them.
 - Use the Next.js dashboard to inspect activity, manage routing policy, and try requests.
+
+![AI Smart Router model routing overview](docs/images/ai-smart-router-home.webp)
 
 ## Run locally
 
@@ -63,3 +68,7 @@ The API build is a Wrangler dry run. See [the source distribution notes](docs/ad
 ## License
 
 Project source is licensed under [MIT](LICENSE). Dependencies retain their own licenses.
+
+## Releases
+
+After CI passes on main, maintainers can push a stable version tag such as `v1.2.3` to publish [release notes and source archives](https://github.com/L92-Labs/ai-smart-router/releases).
