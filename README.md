@@ -14,7 +14,7 @@ AI Smart Router is a Cloudflare Workers inference gateway with an OpenAI-compati
 
 ## Run locally
 
-Use Node.js 22 and pnpm 11.16.0. From the repository root:
+Use Node.js 24 and pnpm 11.16.0. From the repository root:
 
 ```bash
 pnpm install --frozen-lockfile

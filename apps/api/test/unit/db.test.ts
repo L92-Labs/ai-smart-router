@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { URL } from "node:url";
 import { D1Stores } from "../../src/db/repositories";
 import { FakeD1 } from "../fakes";
 import { seedKey, seedProject } from "../helpers";
